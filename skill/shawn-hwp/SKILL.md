@@ -1,18 +1,21 @@
 ---
 name: shawn-hwp
-description: Quality-first HWP/HWPX, DOCX, and Markdown conversion workflow with original preservation, bidirectional routing, round-trip checking, submission QA, and benchmark-aware handling. Use when the user asks to convert between HWP/HWPX, DOCX, and Markdown; preserve originals; evaluate conversion quality; compare tools; run submission checks; or operate the SHawn-hwp repository and pipeline.
+description: 한컴오피스 한/글(HWP/HWPX) 문서의 작성, 편집, 서식 채우기, 변환, 교정과 PDF 검수에 사용한다. 공문·회의록·보고서·연구계획서·학위논문·반복 제출 서식 작성, 그림 캡션·긴 표·쪽 번호·붙임 처리, HWP/HWPX·DOCX·Markdown 변환 및 SHawn-hwp 도구 작업에 적용한다.
 ---
 
 # SHawn-hwp
 
-Use this skill for document conversion tasks involving HWP/HWPX, DOCX, and Markdown, especially when quality, round-trip stability, and submission readiness matter. Also use it for Korean research proposal authoring workflows where structured content must be validated before injection into an official HWP/HWPX template.
+요청에서 **문서 유형, 수행할 작업, 결과 형식**을 먼저 파악한다. 기존 원본과 공식 템플릿은 보존하고 새 사본에서 편집한다. 사용자에게 원본 또는 양식이 주어졌으면 실제 구조와 수정 대상을 먼저 확인한다.
 
-## Core rules
+## 필요한 자료만 읽기
 
-1. Preserve originals.
-2. Prefer reproducible workflows.
-3. Do not treat file generation as sufficient proof of quality.
-4. Report likely loss points explicitly.
-5. Distinguish working-draft, edit-ready, and submission-ready quality.
-6. For research proposals, validate required content sections before attempting HWPX template injection.
-7. Treat official HWP/HWPX templates as protected layout assets; generate derivatives only.
+- 문서의 구성이나 문장부터 정해야 하면 [문서 유형별 작성 사례](references/document-cases.md)를 읽는다. 공문, 회의록, 보고서, 연구계획서, 학위논문, 반복 서식, 증빙 묶음의 작성 예와 검수 기준이 있다.
+- 양식 입력, 스타일, 캡션, 여러 쪽 표, 구역·차례, 검토 메모, PDF 출력이나 변환 문제가 있으면 [한글 편집·검수 절차](references/hancom-workflows.md)에서 해당 절만 읽는다.
+- 변환 도구를 실제로 실행할 때는 저장소의 [변환 경로 매트릭스](../../docs/hwp-hwpx-route-matrix.md)와 [CLI 인터페이스](../../docs/script-interface.md)를 참고하고 현재 체크아웃의 `--help`로 옵션을 확인한다. 연구계획서를 공식 서식에 채울 때는 [연구계획서 작업 흐름](../../docs/research-proposal-workflow.md)의 필수 항목 검증을 먼저 실행한다. 제출 전에는 [제출 검수 목록](../../docs/submission-checklist.md)을 함께 본다.
+
+## 작업 순서
+
+1. **요구사항 확인.** 지정된 양식이 있으면 안내문과 원본에서 형식, 필수 항목, 본문·붙임 경계와 쪽 제한, 쪽 번호, 파일 형식과 제출 구성을 확인한다. 원본과 지시만으로 확인할 수 없는 핵심 사항을 표시한다.
+2. **구조를 살려 편집.** 제목은 스타일, 목록은 개요·문단 번호, 표는 셀, 그림 제목은 개체 캡션, 입력란은 기존 필드를 우선 사용한다. 공식 양식에서 허용된 구역만 편집하고, 제공된 사실과 아직 채워야 할 정보를 구분한다.
+3. **다시 열어 검증.** 편집 파일을 다시 열어 요구된 요소를 확인한다. 편집성이 중요하면 대표 필드·캡션을 시험 사본에서 실제로 수정하고 저장한 뒤 확인한다. 출력이 있으면 해당 앱에서 변환한 PDF를 열어 전체 쪽 수, 쪽 순서, 변경 경계와 마지막 붙임을 확인하고 요청에 중요한 그림·표·글꼴을 점검한다.
+4. **확인 범위를 보고.** 작업 초안, 편집용, 제출 검수 완료를 구분한다. 열림·변환 성공, 구조 확인, 실제 조판 확인은 각각의 범위로 보고한다. 출력에 누락이 있거나 필수 확인을 못 했으면 해당 요소와 위치를 알려 준다.
